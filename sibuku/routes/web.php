@@ -5,4 +5,4 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', DashboardController::class)->name('dashboard');
 Route::resource('buku', BukuController::class)
-    ->parameters(['buku' => 'buku'])->only(['index', 'create', 'store']);
+    ->parameters(['buku' => 'buku'])->only(['index', 'create', 'store', 'update', 'destroy', 'edit']);
