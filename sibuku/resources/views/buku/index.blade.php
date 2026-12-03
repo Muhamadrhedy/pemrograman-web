@@ -3,23 +3,35 @@
 @section('content')
 <section class="card">
     <h2>Data Buku</h2>
-    <form method="GET" action="{{ route('buku.index') }}">
-        <label for="q">Cari judul, kode, atau penulis</label>
-        <input id="q" name="q" value="{{ $q }}" maxlength="100">
+<form method="GET" action="{{ route('buku.index') }}">
+    <label for="q">Cari judul, kode, atau penulis</label>
+    <input id="q" name="q" value="{{ $q }}" maxlength="100">
 
-        <label for="kategori">Kategori</label>
-        <select id="kategori" name="kategori">
-            <option value="">Semua kategori</option>
-            @foreach (\App\Models\Buku::KATEGORI as $pilihan)
-                <option value="{{ $pilihan }}" @selected($kategori === $pilihan)>{{ $pilihan }}</option>
-            @endforeach
-        </select>
+    <label for="kategori">Kategori</label>
+    <select id="kategori" name="kategori">
+        <option value="">Semua kategori</option>
+        @foreach (\App\Models\Buku::KATEGORI as $pilihan)
+            <option value="{{ $pilihan }}" @selected($kategori === $pilihan)>
+                {{ $pilihan }}
+            </option>
+        @endforeach
+    </select>
 
-        <button>Cari</button>
-        <a href="{{ route('buku.index') }}">Reset</a>
-    </form>
+    <label for="stok_habis">Status Stok</label>
+    <select id="stok_habis" name="stok_habis">
+        <option value="" @selected(!$stokHabis)>
+            Tersedia
+        </option>
+        <option value="1" @selected($stokHabis)>
+            Stok habis
+        </option>
+    </select>
 
-    <p>{{ $buku->total() }} jenis buku ditemukan.</p>
+    <button type="submit">Cari</button>
+    <a href="{{ route('buku.index') }}">Reset</a>
+</form>
+
+<p>{{ $buku->total() }} jenis buku ditemukan.</p>
 
     <div class="table-wrap">
         <table>

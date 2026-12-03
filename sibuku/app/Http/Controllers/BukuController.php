@@ -14,10 +14,12 @@ class BukuController extends Controller
         $filter = $request->validate([
             'q' => ['nullable', 'string', 'max:100'],
             'kategori' => ['nullable', Rule::in(Buku::KATEGORI)],
+            'stok_habis' => ['nullable', 'boolean']
         ]);
 
         $q = trim($filter['q'] ?? '');
         $kategori = $filter['kategori'] ?? '';
+        $stokHabis = $request->boolean('stok_habis');
 
         $buku = Buku::query()
             ->when($q !== '', function ($query) use ($q) {
@@ -27,13 +29,15 @@ class BukuController extends Controller
                         ->orWhere('penulis', 'like', '%'.$q.'%');
                 });
             })
-            ->when($kategori !== '', fn ($query) => $query->where('kategori', $kategori))
+            ->when($kategori !== '', fn ($query) => $query->where('kategori', $kategori)) 
+            ->when($stokHabis, fn ($query) =>
+                $query->where('stok', '<=', 0))
             ->orderBy('kode')
             ->orderBy('id')
             ->paginate(5)
             ->withQueryString();
 
-        return view('buku.index', compact('buku', 'q', 'kategori'));
+        return view('buku.index', compact('buku', 'q', 'kategori', 'stokHabis'));
     }
 
     public function create()
